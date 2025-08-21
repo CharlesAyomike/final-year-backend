@@ -27,15 +27,20 @@ DataBaseConfig();
 const cspOptions = {
   directives: {
     defaultSrc: ["'self'"],
-    scriptSrc: ["'self'", "http://localhost:3000"],
-    // scriptSrc: ["'self'", 'https://www.escrowright.com'],
+    // scriptSrc: ["'self'", "http://localhost:3000"],
+    scriptSrc: ["'self'", "https://abu-ai-chatbot-project.vercel.app"],
   },
 };
 
 //some express middleware
 app.use(helmet.contentSecurityPolicy(cspOptions));
 // app.use(cors({credentials: true, origin:'https://www.escrowright.com'}))
-app.use(cors({ credentials: true, origin: "http://localhost:5173" }));
+app.use(
+  cors({
+    credentials: true,
+    origin: "https://abu-ai-chatbot-project.vercel.app",
+  })
+);
 app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
